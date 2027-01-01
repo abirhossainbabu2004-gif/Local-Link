@@ -2483,7 +2483,8 @@ if(changed)renderApp();
 <script>
 {
 const num=v=>/^01\d{9}$/.test(v);
-let bk='';try{bk=localStorage.getItem('ll-bk')||''}catch(e){}
+window.MY_BKASH='01XXXXXXXXX'; // এখানে আপনার বিকাশ নম্বর দিন
+let bk=window.MY_BKASH;try{bk=localStorage.getItem('ll-bk')||bk}catch(e){}
 const box=(t,b)=>`<section class="max-w-7xl mx-auto px-4 my-4"><div class="bg-white text-slate-800 rounded-2xl p-4 shadow"><h3 class="font-bold text-lg mb-2">${t}</h3>${b}</div></section>`;
 const get=id=>document.getElementById(id).value.trim();
 window.llAdminBk=()=>{const v=get('ll-abk');if(v&&!num(v))return showToast('সঠিক ১১ সংখ্যার বিকাশ নম্বর দিন।','warning');bk=v;try{localStorage.setItem('ll-bk',v)}catch(e){}showToast('বিকাশ নম্বর সেভ হয়েছে।');};
@@ -2529,7 +2530,7 @@ const rows=state.shops.map(s=>{const a=due(s.id),n=sum(a);return n?`<div class="
 return h+box('💵 ক্যাশ অন ডেলিভারির বকেয়া কমিশন',rows||'<p>কোনো বকেয়া নেই।</p>');};
 const seller=renderSellerDashboard;
 renderSellerDashboard=function(){const h=seller(),id=state.loggedInSellerId;if(!state.shops.some(s=>s.id===id))return h;
-let bk='';try{bk=localStorage.getItem('ll-bk')||''}catch(e){}
+let bk=window.MY_BKASH;try{bk=localStorage.getItem('ll-bk')||bk}catch(e){}
 const n=sum(due(id));return n?h+box('💵 অ্যাডমিনকে দেওয়ার কমিশন',`<p class="text-xl font-bold">৳${n}</p>${/^01\d{9}$/.test(bk)?`<p><span>এই বিকাশ নম্বরে পাঠান</span>: <b>${bk}</b></p>`:''}`):h;};
 }
 </script>
